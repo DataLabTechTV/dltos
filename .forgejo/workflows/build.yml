@@ -5,7 +5,8 @@ on:
     branches:
       - main
   schedule:
-    - cron: '05 10 * * *'  # 10:05am UTC everyday
+    # - cron: '05 10 * * *'  # 10:05am UTC everyday
+    - cron: '37 12 * * *'  # FIXME: delete after debug
   push:
     branches:
       - main
