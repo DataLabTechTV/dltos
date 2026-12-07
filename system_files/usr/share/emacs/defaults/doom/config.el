@@ -6,11 +6,14 @@
 
 (setq doom-font (font-spec :family "FantasqueSansM Nerd Font Mono" :size 13.5 :weight 'regular)
       doom-big-font (font-spec :family "FantasqueSansM Nerd Font Mono" :size 28.0 :weight 'regular)
-      doom-theme 'doom-rose-pine-moon
+      doom-theme 'doom-rose-pine
 
       org-directory "~/org/"
 
       browse-url-browser-function 'browse-url-xdg-open
+
+      alert-default-style 'notifications
+      org-wild-notifier-day-wide-alert-times '("08:00" "14:00")
 
       delete-by-moving-to-trash t
 
@@ -25,12 +28,15 @@
 (set-frame-parameter nil 'alpha-background 85)
 (add-to-list 'default-frame-alist '(alpha-background . 85))
 
-(add-to-list 'auto-mode-alist '("/ansible/.*\\ya?ml\\'" . ansible-mode))
 (add-to-list 'auto-mode-alist '("\\.just\\'" . just-mode))
 
 (add-to-list
  'auto-mode-alist
  '("\\.\\(container\\|volume\\|network\\|image\\|build\\|pod\\|kube\\|artifact\\)\\'" . systemd-mode))
+
+(set-file-template! "/\\(?:Dockerfile\\|Containerfile\\)\\(?:\\..*\\)?$"
+  :trigger "__containerfile"
+  :mode 'dockerfile-mode)
 
 
 ;; Keybindings
@@ -52,7 +58,20 @@
 
 ;; Hooks
 
+(defun dlt/ansible-mode-detect ()
+  (when (and buffer-file-name
+             (string-match-p
+              (rx "/" (or "ansible" "meta" "playbooks" "inventory" "roles"
+                          "tasks" "handlers" "vars" "defaults"
+                          "group_vars" "host_vars")
+                  "/" (+ anything) ".y" (opt "a") "ml" eos)
+              (buffer-file-name)))
+    (ansible-mode 1)))
+
+(add-hook 'yaml-mode-hook #'dlt/ansible-mode-detect)
+
 (add-hook 'prog-mode-hook #'display-fill-column-indicator-mode)
+(add-hook! 'json-mode-hook (setq js-indent-level 2))
 
 
 ;; Packages
@@ -60,6 +79,8 @@
 (use-package! keychain-environment
   :config
   (keychain-refresh-environment))
+
+(org-wild-notifier-mode)
 
 (use-package org-table-wrap-functions
   :load-path
@@ -151,6 +172,7 @@
         org-hide-emphasis-markers t
         org-ellipsis " ▾ "
         org-enforce-todo-dependencies nil
+        org-use-tag-inheritance nil
 
         org-startup-indented t
         org-startup-with-inline-images nil
@@ -304,8 +326,9 @@
 (after! doc-view
   (setq doc-view-continuous t))
 
-(after! ansible
-  (add-hook! 'ansible-mode-hook #'display-line-numbers-mode))
+(after! yasnippet
+  (add-to-list 'yas-snippet-dirs (expand-file-name "templates/" doom-user-dir))
+  (yas-reload-all))
 
 (after! epa
   (setq epa-file-encrypt-to '("your.email@example.com"))
@@ -323,3 +346,8 @@
 
 (after! git-commit
   (setq git-commit-summary-max-length 72))
+
+
+;; Temporary fixes
+
+(setq pgtk-use-im-context-on-new-connection t)  ;; pt keyboard layout not working

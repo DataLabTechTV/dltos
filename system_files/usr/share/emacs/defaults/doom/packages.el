@@ -63,3 +63,4 @@
 (package! systemd)
 (package! org-table-wrap-to-width
   :recipe (:host github :repo "analyticd/org-table-wrap-functions"))
+(package! org-wild-notifier)

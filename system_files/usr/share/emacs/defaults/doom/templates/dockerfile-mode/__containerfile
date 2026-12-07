@@ -1,0 +1,7 @@
+# $DOOMDIR/templates/dockerfile-mode/__containerfile
+# -*- mode: snippet -*-
+# name: containerfile
+# key: __containerfile
+# --
+FROM ${1:cgr.dev/chainguard/wolfi-base}
+$0
