@@ -92,7 +92,7 @@ install_dev_tools() {
     go install github.com/gohugoio/hugo@v0.111.3
 
     # Temporary fix for Doom Emacs startup warning.
-    sed '1i ;;; -*- lexical-binding: t; -*-\n' /usr/share/emacs/site-lisp/site-start.d/cmake-init.el
+    sed -i '1i ;;; -*- lexical-binding: t; -*-\n' /usr/share/emacs/site-lisp/site-start.d/cmake-init.el
 }
 
 install_ai_tools() {
