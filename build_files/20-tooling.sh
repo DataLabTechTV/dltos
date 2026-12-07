@@ -37,7 +37,7 @@ install_shell_tools() {
     dnf5 -y copr disable atim/starship
 
     dnf5 -y install chezmoi direnv keychain zoxide bat ripgrep fd-find eza \
-        ncdu age strace btop nvtop trash-cli perl-Image-ExifTool
+        ncdu age strace trash-cli perl-Image-ExifTool
     dnf5 -y --enable-repo=terra install yazi
     go install github.com/pranshuparmar/witr/cmd/witr@latest
 }
@@ -53,8 +53,7 @@ install_mail_tools() {
 }
 
 install_graphics_tools() {
-    dnf5 -y install ImageMagick ImageMagick-heic chafa
-    dnf5 -y --enable-repo=fedora-multimedia install libheif libde265
+    dnf5 -y install ImageMagick-heic chafa
 
     uv python install 3.13.12
     uv tool install --python 3.13.12 rembg[gpu,cli]
@@ -70,7 +69,7 @@ install_doc_tools() {
 }
 
 install_container_tools() {
-    dnf5 -y install docker-cli docker-compose-switch oci-seccomp-bpf-hook cosign \
+    dnf5 -y install docker-cli docker-compose-switch oci-seccomp-bpf-hook \
         image-builder
     mv /usr/bin/docker /usr/bin/docker.real
     mv /usr/bin/docker-compose /usr/bin/docker-compose.real
@@ -100,7 +99,7 @@ install_ai_tools() {
 }
 
 install_data_tools() {
-    dnf5 -y install jq yq sqlite3 postgresql python3-psycopg3 miller gnuplot parallel xxd xmlstarlet
+    dnf5 -y install yq sqlite3 postgresql python3-psycopg3 miller gnuplot parallel xmlstarlet
     uv tool install termgraph
     uv tool install visidata
     uv tool install csvkit
