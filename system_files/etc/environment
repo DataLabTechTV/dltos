@@ -1,0 +1,6 @@
+# Disable Brew auto-update
+HOMEBREW_NO_AUTO_UPDATE=1
+
+# Set default editor as Neovim
+EDITOR=/usr/bin/vim
+VISUAL=/usr/bin/vim
