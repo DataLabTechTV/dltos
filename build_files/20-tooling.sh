@@ -90,6 +90,9 @@ install_dev_tools() {
     dnf5 -y install pre-commit cloc git-delta git-filter-repo ansible opentofu
 
     go install github.com/gohugoio/hugo@v0.111.3
+
+    # Temporary fix for Doom Emacs startup warning.
+    sed '1i ;;; -*- lexical-binding: t; -*-\n' /usr/share/emacs/site-lisp/site-start.d/cmake-init.el
 }
 
 install_ai_tools() {
