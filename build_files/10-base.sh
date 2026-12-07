@@ -6,11 +6,7 @@ dnf5 -y remove fw-fanctrl
 dnf5 -y install zsh
 dnf5 -y install kitty
 
-dnf5 -y remove xwaylandvideobridge msedit
-
-# Temporary fix, until 0.8.3 is released
-dnf5 -y --enable-repo=updates-testing install xwayland-satellite-0.8.3-1.fc45
-dnf5 versionlock add xwayland-satellite
+dnf5 -y remove msedit
 
 dnf5 -y install xdg-desktop-portal-gnome qt6ct
 dnf5 -y install wev wlsunset cava playerctl pavucontrol
