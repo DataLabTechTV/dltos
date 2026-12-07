@@ -19,9 +19,13 @@ return {
     },
   },
   {
+    "rose-pine/neovim",
+    name = "rose-pine",
+  },
+  {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "catppuccin-nvim",
+      colorscheme = "rose-pine",
     },
   },
 }
