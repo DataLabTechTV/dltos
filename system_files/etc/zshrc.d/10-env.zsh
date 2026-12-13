@@ -27,5 +27,10 @@ if command -v podman >/dev/null 2>&1; then
     export REGISTRY_AUTH_FILE="$HOME/.config/containers/auth.json"
 fi
 
+# --- ssh-agent ---
+if systemctl --quiet --user is-enabled ssh-agent.socket; then
+  export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.socket
+fi
+
 # --- homebrew ---
 export HOMEBREW_NO_ENV_HINTS=1
