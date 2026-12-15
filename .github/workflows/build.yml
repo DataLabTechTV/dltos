@@ -11,6 +11,9 @@ on:
       - main
     paths-ignore:
       - '**/README.md'
+      - '.forgejo/**'
+      - 'repo_files/**'
+      - 'dltos.just'
   workflow_dispatch:
 
 env:
