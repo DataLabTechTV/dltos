@@ -165,3 +165,9 @@ jobs:
           # https://github.com/coreos/rpm-ostree/issues/5509
           # use old bundle format, so we can use newer cosign 3.X.X instead of 2.X.X
           cosign sign -y --new-bundle-format=false --use-signing-config=false --key env://COSIGN_PRIVATE_KEY ${IMAGE_REGISTRY}/${IMAGE_NAME}@${DIGEST}
+
+      - name: Cleanup temporary images
+        run: |
+          set -euox pipefail
+          IMAGE_ID=$(podman image inspect --format '{{.Id}}' localhost/${IMAGE_NAME}:${DEFAULT_TAG})
+          podman images --no-trunc --quiet --filter id="$IMAGE_ID" | sort -u | xargs -r podman rmi
