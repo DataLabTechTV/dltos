@@ -170,4 +170,5 @@ jobs:
         run: |
           set -euox pipefail
           IMAGE_ID=$(podman image inspect --format '{{.Id}}' localhost/${IMAGE_NAME}:${DEFAULT_TAG})
-          podman images --no-trunc --quiet --filter id="$IMAGE_ID" | sort -u | xargs -r podman rmi --no-prune
+          podman untag "$IMAGE_ID"
+          podman rmi "$IMAGE_ID"
